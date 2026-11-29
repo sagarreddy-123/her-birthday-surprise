@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Love ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #16001f, #431443, #19001f);
+            color: white;
+            font-family: Georgia, serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #ffb6d9;
+            font-size: clamp(38px, 7vw, 70px);
+            text-shadow: 0 0 25px #ff69b4;
+        }
+        
+        h2 {
+            color: #ffb6d9;
+            margin-bottom: 25px;
+        }
+        
+        p {
+            line-height: 1.9;
+        }
+        
+        .subtitle {
+            margin: 25px 0;
+            font-size: 19px;
+            color: #ffe3f1;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff69a6, #d84caa);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 18px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #ff69a6;
+        }
+        
+        .heart {
+            font-size: 65px;
+            margin: 25px;
+            animation: beat 1.5s infinite;
+        }
+        
+        @keyframes beat {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px;
+        }
+        
+        .time-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 22px;
+            border: 1px solid #ffb6d9;
+            border-radius: 18px;
+            min-width: 85px;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        .time-box span {
+            font-size: 30px;
+            color: #ffb6d9;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 35px;
+            max-width: 650px;
+            width: 100%;
+            margin: 20px auto;
+            line-height: 2;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .music-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            background: rgba(255, 105, 166, 0.85);
+        }
+        
+        .floating {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            animation: float 7s linear forwards;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        footer {
+            padding: 35px;
+            color: #ffb6d9;
+            letter-spacing: 2px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MUSIC BUTTON -->
+
+    <button class="music-button" onclick="toggleMusic()" id="musicButton">
+🎵 Play Music
+</button>
+
+    <audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- WELCOME PAGE -->
+
+    <section>
+
+        <p>✨ A LITTLE SURPRISE FOR YOU ✨</p>
+
+        <br>
+
+        <h1>Advance Happiest Birthday, My Love ❤️</h1>
+
+        <p class="subtitle">
+            To the most special person in my world...
+        </p>
+
+        <div class="heart">💗</div>
+
+        <p style="font-size:20px;">
+            Your special day is almost here!
+        </p>
+
+        <button onclick="document.getElementById('count').scrollIntoView()">
+Discover Your Surprise ↓
+</button>
+
+    </section>
+
+
+    <!-- COUNTDOWN -->
+
+    <section id="count">
+
+        <h2>⏳ Counting Every Moment</h2>
+
+        <p>Until December 5, 2026 ❤️</p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <p>Days</p>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <p>Hours</p>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <p>Minutes</p>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <p>Seconds</p>
+            </div>
+
+        </div>
+
+        <p id="birthdayText">
+            Every second brings us closer to your beautiful day. 💕
+        </p>
+
+    </section>
+
+
+    <!-- ADVANCE WISHES -->
+
+    <section>
+
+        <h2>🌹 A Little Wish For You</h2>
+
+        <div class="card">
+
+            <p>
+                Some dates are special, but December 5 will always be different. Because it's the day someone incredibly beautiful came into this world. May your life be filled with happiness, beautiful memories, endless smiles and unlimited success. Your birthday is
+                almost here, and I can't wait to celebrate you. ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOVE LETTER -->
+
+    <section>
+
+        <h2>💌 A Letter From My Heart</h2>
+
+        <p>There is something I want to tell you...</p>
+
+        <button onclick="openLetter()">
+Open Your Love Letter 💗
+</button>
+
+        <div class="card hidden" id="letter">
+
+            <h2>Dear My Love ❤️</h2>
+
+            <p>
+
+                I don't know how to explain how special you are. I wish I could make every moment of your life beautiful and memorable. May all your dreams come true. May happiness always find you. May you never lose that beautiful smile. You deserve all the wonderful
+                things this world has to offer. No matter what, always keep shining.
+
+                <br><br> With lots of love ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- GIFT SURPRISE -->
+
+    <section>
+
+        <h2>🎁 One Last Surprise</h2>
+
+        <p>
+            A little gift is waiting for you...
+        </p>
+
+        <div class="heart">🎁</div>
+
+        <button onclick="showGift()">
+Unwrap Your Surprise ❤️
+</button>
+
+        <div class="card hidden" id="gift">
+
+            <h1>💗</h1>
+
+            <h2>HAPPY ADVANCE BIRTHDAY!</h2>
+
+            <p>
+
+                You are a beautiful part of this world. I wish you happiness, peace, success and countless beautiful memories. May your December 5 be unforgettable. Keep smiling and keep shining! ✨❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        MADE WITH ❤️ JUST FOR YOU
+
+        <br><br> DECEMBER 5, 2026
+
+    </footer>
+
+
+    <script>
+        // COUNTDOWN
+
+        const birthday = new Date("December 5, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+
+            let now = new Date().getTime();
+
+            let difference = birthday - now;
+
+            if (difference <= 0) {
+
+                document.getElementById("birthdayText").innerHTML =
+                    "🎂 HAPPY BIRTHDAY, MY LOVE! ❤️";
+
+                ["days", "hours", "minutes", "seconds"].forEach(id => {
+                    document.getElementById(id).innerHTML = "00";
+                });
+
+                return;
+            }
+
+            document.getElementById("days").innerHTML =
+                Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            document.getElementById("hours").innerHTML =
+                Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+            document.getElementById("minutes").innerHTML =
+                Math.floor((difference / (1000 * 60)) % 60);
+
+            document.getElementById("seconds").innerHTML =
+                Math.floor((difference / 1000) % 60);
+
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        updateCountdown();
+
+
+        // LOVE LETTER
+
+        function openLetter() {
+
+            document.getElementById("letter").classList.toggle("hidden");
+
+        }
+
+
+        // GIFT
+
+        function showGift() {
+
+            document.getElementById("gift").classList.toggle("hidden");
+
+        }
+
+
+        // BACKGROUND MUSIC
+
+        const music = document.getElementById("backgroundMusic");
+
+        function toggleMusic() {
+
+            const button = document.getElementById("musicButton");
+
+            if (music.paused) {
+
+                music.play();
+
+                button.innerHTML = "⏸ Pause Music";
+
+            } else {
+
+                music.pause();
+
+                button.innerHTML = "🎵 Play Music";
+
+            }
+
+        }
+
+
+        // FLOATING HEARTS
+
+        function createHeart() {
+
+            let heart = document.createElement("div");
+
+            heart.className = "floating";
+
+            heart.innerHTML = ["❤️", "💕", "💗", "🌸", "✨"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize = "25px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+
+</body>
+
+</html>
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
